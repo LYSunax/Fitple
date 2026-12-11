@@ -1,0 +1,65 @@
+/* ======================================================
+   FITPLE - VIDEO PAGE STYLES (video.css)
+   Khusus untuk halaman Video Lookbook (video.html)
+====================================================== */
+
+.page-hero-video {
+  background: linear-gradient(135deg, #fff5f0 0%, #f8eefc 100%);
+}
+
+/* ===== VIDEO SECTION ===== */
+.video-section {
+  padding: 60px 60px 80px;
+  background: #fff;
+}
+
+.video-container {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.video-card {
+  background: #fafafa;
+  border: 1px solid #f0ebe8;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(201, 124, 93, 0.1);
+}
+
+.video-player-wrap {
+  background: #111;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.video-player-wrap video {
+  width: 100%;
+  max-height: 520px;
+  display: block;
+  outline: none;
+}
+
+.video-info {
+  padding: 28px 32px;
+}
+
+.video-info h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+}
+
+.video-info p {
+  font-size: 0.92rem;
+  color: #666;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.video-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}

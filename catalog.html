@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Catalog – Fitple</title>
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="catalog.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">Fit<span>ple</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="catalog.html" class="active">Catalog</a></li>
+      <li><a href="tips.html">Style Tips</a></li>
+      <li><a href="video.html">Video</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="add-outfit.html" class="nav-btn">+ Tambah Outfit</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="page-hero-content">
+      <p class="hero-tag">✦ Temukan Gaya Kamu</p>
+      <h1>Outfit <span>Catalog</span></h1>
+      <p>Jelajahi semua koleksi outfit dari berbagai gaya dan kategori.</p>
+    </div>
+  </section>
+
+  <!-- CATALOG SECTION -->
+  <section class="catalog-section">
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterOutfit(this, 'all')">Semua</button>
+      <button class="filter-btn" onclick="filterOutfit(this, 'casual')">Casual</button>
+      <button class="filter-btn" onclick="filterOutfit(this, 'acubi')">Acubi</button>
+      <button class="filter-btn" onclick="filterOutfit(this, 'grunge')">Grunge</button>
+      <button class="filter-btn" onclick="filterOutfit(this, 'punk')">Punk</button>
+      <button class="filter-btn" onclick="filterOutfit(this, 'streetwear')">Streetwear</button>
+    </div>
+
+    <!-- GALLERY GRID -->
+    <div class="gallery-grid" id="galleryGrid">
+
+      <div class="gallery-item" data-cat="casual">
+        <div class="gallery-img-wrap">
+          <img src="media/casual.jpg" alt="Everyday Casual"/>
+          <div class="gallery-overlay">
+            <span class="tag casual">Casual</span>
+            <h4>Everyday Casual</h4>
+          </div>
+        </div>
+        <div class="gallery-info">
+          <h4>Everyday Casual</h4>
+          <span class="tag casual">Casual</span>
+          <p>Santai tapi stylish untuk aktivitas harian kamu.</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="acubi">
+        <div class="gallery-img-wrap">
+          <img src="media/acubi.jpg" alt="Acubi Aesthetic"/>
+          <div class="gallery-overlay">
+            <span class="tag acubi">Acubi</span>
+            <h4>Acubi Aesthetic</h4>
+          </div>
+        </div>
+        <div class="gallery-info">
+          <h4>Acubi Aesthetic</h4>
+          <span class="tag acubi">Acubi</span>
+          <p>Gaya Korea yang imut dengan warna-warna pastel ceria.</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="punk">
+        <div class="gallery-img-wrap">
+          <img src="media/hobie%20brown%20_%20spider%20punk%20!!.jpg" alt="Spider Punk Style"/>
+          <div class="gallery-overlay">
+            <span class="tag punk">Punk</span>
+            <h4>Spider Punk Style</h4>
+          </div>
+        </div>
+        <div class="gallery-info">
+          <h4>Spider Punk Style</h4>
+          <span class="tag punk">Punk</span>
+          <p>Punk yang ikonik, berani tampil beda dari yang lain.</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="grunge">
+        <div class="gallery-img-wrap">
+          <img src="media/grunge.jpg" alt="Grunge Vibes"/>
+          <div class="gallery-overlay">
+            <span class="tag grunge">Grunge</span>
+            <h4>Grunge Vibes</h4>
+          </div>
+        </div>
+        <div class="gallery-info">
+          <h4>Grunge Vibes</h4>
+          <span class="tag grunge">Grunge</span>
+          <p>Dark dan edgy untuk tampilan yang berani berkarakter.</p>
+        </div>
+      </div>
+
+
+      <div class="gallery-item" data-cat="streetwear">
+        <div class="gallery-img-wrap">
+          <img src="media/a.jpg" alt="Street Style"/>
+          <div class="gallery-overlay">
+            <span class="tag streetwear">Streetwear</span>
+            <h4>Urban Street Style</h4>
+          </div>
+        </div>
+        <div class="gallery-info">
+          <h4>Urban Street Style</h4>
+          <span class="tag streetwear">Streetwear</span>
+          <p>Gaya jalanan yang keren dan penuh karakter urban.</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="casual">
+        <div class="gallery-img-wrap">
+          <img src="media/Gemini_Generated_Image_zhrd2yzhrd2yzhrd.jpg" alt="Summer Collection"/>
+          <div class="gallery-overlay">
+            <span class="tag casual">Casual</span>
+            <h4>Summer Collection</h4>
+          </div>
+        </div>
+        <div class="gallery-info">
+          <h4>Summer Collection 2026</h4>
+          <span class="tag casual">Casual</span>
+          <p>Koleksi musim panas yang segar dan penuh warna cerah.</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="casual">
+        <div class="gallery-img-wrap">
+          <img src="media/whatsapp-image-2021-04-07-at-17-59-21-606d9cead541df6a8e238342.jpeg" alt="Classic Wardrobe"/>
+          <div class="gallery-overlay">
+            <span class="tag casual">Casual</span>
+            <h4>Classic Wardrobe</h4>
+          </div>
+        </div>
+        <div class="gallery-info">
+          <h4>Classic Wardrobe</h4>
+          <span class="tag casual">Casual</span>
+          <p>Pilihan klasik yang selalu relevan di setiap kesempatan.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- NO RESULT MESSAGE -->
+    <div class="no-result" id="noResult" style="display:none;">
+      <p>Belum ada outfit di kategori ini.</p>
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">Fit<span>ple</span></div>
+        <p>Your style, your story.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="catalog.html">Catalog</a></li>
+          <li><a href="tips.html">Style Tips</a></li>
+          <li><a href="video.html">Video</a></li>
+          <li><a href="index.html#about">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Ikuti Kami</h4>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">TikTok</a></li>
+          <li><a href="#">Pinterest</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Fitple. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    function filterOutfit(btn, category) {
+      // Update active button
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      // Filter items
+      const items = document.querySelectorAll('.gallery-item');
+      let visible = 0;
+      items.forEach(item => {
+        if (category === 'all' || item.dataset.cat === category) {
+          item.style.display = 'block';
+          visible++;
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      document.getElementById('noResult').style.display = visible === 0 ? 'block' : 'none';
+    }
+  </script>
+
+</body>
+</html>

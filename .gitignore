@@ -1,0 +1,23 @@
+# Sistem Operasi
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment & Rahasia
+.env
+.env.local
+.env.*.local
+
+# Log & File Sementara
+*.log
+*.tmp
+*.bak
+
+# Folder Netlify lokal (jika menggunakan Netlify CLI)
+.netlify/

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tambah Outfit – Fitple</title>
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="add-outfit.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">Fit<span>ple</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="catalog.html">Catalog</a></li>
+      <li><a href="tips.html">Style Tips</a></li>
+      <li><a href="video.html">Video</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="add-outfit.html" class="nav-btn active-btn">+ Tambah Outfit</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero page-hero-form">
+    <div class="page-hero-content">
+      <p class="hero-tag">Kontribusi Koleksi</p>
+      <h1>Tambah <span>Outfit</span> Baru</h1>
+      <p>Isi form di bawah untuk menambahkan outfit ke dalam catalog Fitple.</p>
+    </div>
+  </section>
+
+  <!-- FORM SECTION -->
+  <section class="form-section">
+    <div class="form-wrapper">
+
+      <!-- LEFT: FORM -->
+      <div class="form-box">
+        <h3 class="form-title">Detail Outfit</h3>
+
+        <form id="outfitForm" onsubmit="handleSubmit(event)">
+
+          <!-- Nama Outfit -->
+          <div class="form-group">
+            <label for="outfitName">Nama Outfit <span class="required">*</span></label>
+            <input type="text" id="outfitName" name="outfitName"
+              placeholder="Contoh: Casual Summer Look" required
+              oninput="updatePreview()" />
+          </div>
+
+          <!-- Kategori -->
+          <div class="form-group">
+            <label for="category">Kategori <span class="required">*</span></label>
+            <select id="category" name="category" required onchange="updatePreview()">
+              <option value="" disabled selected>-- Pilih Kategori --</option>
+              <option value="casual">Casual</option>
+              <option value="formal">Formal</option>
+              <option value="sporty">Sporty</option>
+              <option value="acubi">Acubi</option>
+              <option value="grunge">Grunge</option>
+              <option value="punk">Punk</option>
+              <option value="streetwear">Streetwear</option>
+            </select>
+          </div>
+
+          <!-- Row: Dua kolom -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="styleTags">Style Tags</label>
+              <input type="text" id="styleTags" name="styleTags"
+                placeholder="Contoh: oversized, vintage, y2k" />
+              <small>Pisahkan dengan koma</small>
+            </div>
+            <div class="form-group">
+              <label for="harga">Estimasi Harga</label>
+              <div class="input-prefix">
+                <span>Rp</span>
+                <input type="number" id="harga" name="harga"
+                  placeholder="150000" min="0" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Deskripsi -->
+          <div class="form-group">
+            <label for="deskripsi">Deskripsi <span class="required">*</span></label>
+            <textarea id="deskripsi" name="deskripsi" rows="4"
+              placeholder="Ceritakan tentang outfit ini: gaya, bahan, cocok untuk acara apa..."
+              required oninput="updatePreview()"></textarea>
+          </div>
+
+          <!-- Upload Foto -->
+          <div class="form-group">
+            <label>Foto Outfit <span class="required">*</span></label>
+            <div class="upload-area" id="uploadArea" onclick="document.getElementById('fotoInput').click()">
+              <div class="upload-icon">📷</div>
+              <p class="upload-text">Klik untuk upload foto</p>
+              <p class="upload-hint">JPG, PNG, WEBP — Maks. 5MB</p>
+              <input type="file" id="fotoInput" name="foto"
+                accept="image/*" style="display:none"
+                onchange="previewImage(event)" required />
+            </div>
+          </div>
+
+          <!-- Cocok Untuk -->
+          <div class="form-group">
+            <label>Cocok Untuk</label>
+            <div class="checkbox-group">
+              <label class="checkbox-item">
+                <input type="checkbox" name="occasion" value="harian"/> Harian
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="occasion" value="kerja"/> Kerja
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="occasion" value="pesta"/> Pesta
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="occasion" value="outdoor"/> Outdoor
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="occasion" value="date"/> Date
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="occasion" value="casual"/> Santai
+              </label>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <div class="form-actions">
+            <button type="reset" class="btn-outline" onclick="resetForm()">Reset Form</button>
+            <button type="submit" class="btn">✓ Tambahkan ke Catalog</button>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- RIGHT: PREVIEW -->
+      <div class="preview-box">
+        <h3 class="form-title">Preview Kartu Outfit</h3>
+        <div class="preview-card">
+          <div class="preview-img-wrap" id="previewImgWrap">
+            <div class="preview-placeholder" id="previewPlaceholder">
+              <span>🖼️</span>
+              <p>Foto akan muncul di sini</p>
+            </div>
+            <img id="previewImg" src="" alt="Preview" style="display:none;" />
+          </div>
+          <div class="preview-info">
+            <span class="tag casual" id="previewTag">Kategori</span>
+            <h4 id="previewName">Nama Outfit</h4>
+            <p id="previewDesc">Deskripsi outfit akan muncul di sini...</p>
+          </div>
+        </div>
+        <p class="preview-note">👆 Preview berubah saat kamu mengisi form</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SUCCESS MODAL -->
+  <div class="modal-overlay" id="modalOverlay" style="display:none;">
+    <div class="modal-box">
+      <div class="modal-icon">🎉</div>
+      <h3>Outfit Berhasil Ditambahkan!</h3>
+      <p>Outfit kamu sudah masuk ke catalog Fitple.</p>
+      <div class="modal-actions">
+        <a href="catalog.html" class="btn">Lihat Catalog</a>
+        <button class="btn-outline" onclick="closeModal()">Tambah Lagi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">Fit<span>ple</span></div>
+        <p>Your style, your story.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="catalog.html">Catalog</a></li>
+          <li><a href="tips.html">Style Tips</a></li>
+          <li><a href="video.html">Video</a></li>
+          <li><a href="index.html#about">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Ikuti Kami</h4>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">TikTok</a></li>
+          <li><a href="#">Pinterest</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Fitple. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const tagColors = {
+      casual: 'casual', formal: 'formal', sporty: 'sporty',
+      acubi: 'acubi', grunge: 'grunge', punk: 'punk', streetwear: 'streetwear'
+    };
+
+    function updatePreview() {
+      const name = document.getElementById('outfitName').value || 'Nama Outfit';
+      const desc = document.getElementById('deskripsi').value || 'Deskripsi outfit akan muncul di sini...';
+      const cat  = document.getElementById('category').value;
+
+      document.getElementById('previewName').textContent = name;
+      document.getElementById('previewDesc').textContent =
+        desc.length > 90 ? desc.substring(0, 90) + '...' : desc;
+
+      const tagEl = document.getElementById('previewTag');
+      tagEl.textContent = cat
+        ? cat.charAt(0).toUpperCase() + cat.slice(1)
+        : 'Kategori';
+      tagEl.className = 'tag ' + (tagColors[cat] || 'casual');
+    }
+
+    function previewImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById('previewImg');
+        img.src = e.target.result;
+        img.style.display = 'block';
+        document.getElementById('previewPlaceholder').style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+
+      // Update upload area label
+      const area = document.getElementById('uploadArea');
+      area.querySelector('.upload-text').textContent = '✓ ' + file.name;
+      area.classList.add('uploaded');
+    }
+
+    // Drag & drop support
+    const uploadArea = document.getElementById('uploadArea');
+    uploadArea.addEventListener('dragover', e => {
+      e.preventDefault();
+      uploadArea.classList.add('drag-over');
+    });
+    uploadArea.addEventListener('dragleave', () => {
+      uploadArea.classList.remove('drag-over');
+    });
+    uploadArea.addEventListener('drop', e => {
+      e.preventDefault();
+      uploadArea.classList.remove('drag-over');
+      const file = e.dataTransfer.files[0];
+      if (file && file.type.startsWith('image/')) {
+        document.getElementById('fotoInput').files = e.dataTransfer.files;
+        previewImage({ target: { files: [file] } });
+      }
+    });
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      document.getElementById('modalOverlay').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').style.display = 'none';
+      document.getElementById('outfitForm').reset();
+      resetForm();
+    }
+
+    function resetForm() {
+      document.getElementById('previewImg').style.display = 'none';
+      document.getElementById('previewPlaceholder').style.display = 'flex';
+      document.getElementById('previewName').textContent = 'Nama Outfit';
+      document.getElementById('previewDesc').textContent = 'Deskripsi outfit akan muncul di sini...';
+      document.getElementById('previewTag').textContent = 'Kategori';
+      document.getElementById('previewTag').className = 'tag casual';
+      document.getElementById('uploadArea').classList.remove('uploaded');
+      document.getElementById('uploadArea').querySelector('.upload-text').textContent = 'Klik untuk upload foto';
+    }
+  </script>
+
+</body>
+</html>
